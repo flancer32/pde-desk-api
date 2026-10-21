@@ -3,8 +3,10 @@
 - Path: `ctx/docs/code/overview.md`
 - Changed: `20261021`
 
-types.d.ts is an empty module with a reserved Pde_Desk_Api_ naming prefix and no runtime mapping. The bounded synchronous Echo injection in Desk Core is a prototype seam, not a generic registration API.
+types.d.ts declares the five public concepts, supporting JsonValue and their Pde_Desk_Api_ aliases. Keep all contracts here; do not add runtime modules to host interfaces. src/ remains empty and has no namespace mapping.
 
-src/PackageInfo.mjs, where present, remains identity-only and follows the canonical TeqFW type map. lib/ and web/ are ordinary ESM boundaries with their own exported contracts and behavior tests; they are not fictitious DI components. Keep dependencies injected in Core, select implementations in App.
+Executors receive JSON object arguments and limited ExecutionContext. They validate arguments themselves and return an explicit result synchronously or via Promise. Success requires data; not-executed requires Desk evidence with effects none; unknown-outcome cannot assert none. Execution errors may have effects. An exception or rejection does not prove nonexecution. Reasons are meaningful and secret-filtered, not a universal taxonomy.
+
+Declarations express structure, not runtime truth. JSON/I-JSON constraints, Code validation/uniqueness, schema semantics and positive evidence for effects none still need runtime responsibility. timeoutMs denotes the existing Gate timeout policy, not cancellation.
 
 See [test layout](testing.md).

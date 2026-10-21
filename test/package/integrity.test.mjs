@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import {readFile, readdir} from 'node:fs/promises';
 
 const root = new URL('../../', import.meta.url);
-test('package identity and publication guard match the approved scaffold', async () => {
+test('package identity and publication guard preserve the type-only boundary', async () => {
     const manifest = JSON.parse(await readFile(new URL('package.json', root), 'utf8'));
     assert.equal(manifest.name, '@flancer32/pde-desk-api');
     assert.equal(manifest.version, '0.1.0');

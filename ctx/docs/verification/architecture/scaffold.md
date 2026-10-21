@@ -1,14 +1,14 @@
-# Repository and Group Verification
+# Resource Adapter Contract Verification
 
 - Path: `ctx/docs/verification/architecture/scaffold.md`
 - Changed: `20261021`
 
-Primary target: [implementation boundary](../../architecture/overview.md). Secondary targets: [code](../../code/overview.md), [environment](../../environment/overview.md).
+Primary target: [implementation boundary](../../architecture/overview.md). Secondary targets: [public consumption](../../code/overview.md), [environment](../../environment/overview.md).
 
-`npm run verify` orchestrates applicable local tests, type checking, namespace topology, ESM module/type-map checking, ADSM validation, package packing and source boundaries. The public factory/capability tests and packed consumers cover actual implementation: Type-only scaffold with empty declarations. No executable generic adapter contract has been approved.
+L1 Repo Full: `npm run verify` runs package integrity, offline packed-consumer type checks, local type checking, platform/ESM validators, ADSM context validation and packing. `npm pack --dry-run` also inspects the public artifact. Prerequisites: locked dependencies and installed validator CLIs, Node 24+.
 
-Prerequisites: explicit locked install and the installed validator CLIs. src/ TeqFW topology/form and ordinary lib/ source syntax/platform checks have separate scopes. Installed consumers use tarballs, not copied production source or sibling imports. Type-only API checks do not require invented runtime components.
+The installed artifact must expose the five public concepts as named types and JSDoc aliases. The README Echo and multi-Operation fixtures must compile with strict checking and without skipLibCheck. Essential invalid interfaces must be rejected through used @ts-expect-error directives. test/package/consumer.test.mjs implements these observations using an isolated temporary installation and the installed compiler. No GitHub access or sibling production files are needed after dependency installation.
 
-Passing PackageInfo tests proves identity only. Local mocked collaborator tests do not prove cryptography; genuine signed cross-package exchanges belong to the designated App group, Wire cryptography to Wire. Browser-specific field qualification requires real browser evidence. Deferred: Executable generic registration/Definition/execution handoff contract and consumer guarantees.
+Passing proves structural contract usability and package boundaries only. It does not prove Resource execution, authorization, current-Grant coordination, Admission, replay, signed results, runtime Code/Definition validation, factual outcome certainty or async safety. No runtime components, DI mapping or Adapter integration exist here. Existing Echo prototypes do not implement this public contract.
 
-Re-run L1 for changes to owned behavior, exports, dependencies or context; Group Full for changed cross-package contracts. Inspect actual packed allowlists and git diff --check before authorized commits. Never package environment secrets or private context.
+Re-run L1 when declarations, exports, tests or context change. Phase II.3.3 runtime integration will require its own applicable group verification. Full Gate/Office/Desk group suites are outside this declaration-only task. Inspect packed filenames and git diff --check before authorized commits. Evidence from individual runs remains separate from this specification.

@@ -3,8 +3,10 @@
 - Path: `ctx/docs/architecture/overview.md`
 - Changed: `20261021`
 
-types.d.ts is an empty module with a reserved Pde_Desk_Api_ naming prefix and no runtime mapping. The bounded synchronous Echo injection in Desk Core is a prototype seam, not a generic registration API.
+The root types.d.ts owns the public structural contracts, named type exports and Pde_Desk_Api_ JSDoc aliases. There are no runtime modules or DI namespace mappings. The API is platform-independent and depends on no Core, App, Resource or transport package.
 
-Native ESM; application Composition Roots select capabilities explicitly. DI is not an isolation boundary. Public ./lib exports are ordinary ESM factory/capability boundaries, deliberately outside the namespace-addressed src/ component tree. Node delivery entries are separate public subpaths; never import them into a browser.
+ResourceAdapter contains Operations with individual executors. ResourceOperation supplies stable Code, complete Wire-format Definition, execute and optional timeoutMs. ExecutionContext contains only Invocation ID for correlation. ExecutionResult preserves four accepted outcomes and the existing Wire origin/reason/effects fields; it introduces no separate evidence framework.
 
-[Integration](integration.md) owns dependency policy; [decisions](decisions.md) owns limits.
+Application Composition Roots will select and configure adapters statically. Desk Core will own PDE authorization and execution coordination. The bounded synchronous Echo injection in current Desk Core is a prototype seam, not an implementation of this API.
+
+[Integration](integration.md) owns responsibility boundaries; [decisions](decisions.md) owns accepted choices and deferrals.

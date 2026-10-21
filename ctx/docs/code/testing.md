@@ -3,8 +3,8 @@
 - Path: `ctx/docs/code/testing.md`
 - Changed: `20261021`
 
-Run `npm run verify` after installing the committed dependency graph. test/unit mirrors namespace-addressed src components. test/integration owns factory/capability behavior with controlled collaborators; test/package owns manifest/packing/installed-consumer guarantees. All use node:test.
+Run `npm run verify` and `npm pack --dry-run` after installing the committed dependency graph. node:test owns test/package; TypeScript checks declarations and JavaScript/JSDoc fixtures without transpilation.
 
-Group commands, where present, have bounded scopes recorded in the verification specification.
+The installed-consumer test packs the actual package, installs it offline into an isolated temporary directory and resolves its declarations through installed metadata. It type-checks the packed README Echo example, multiple Operations with sync and Promise executors, multiple adapter composition and named exports. Six @ts-expect-error checks reject missing executor, missing Definition, invalid outcome, missing success data, contradictory nonexecution and contradictory unknown effects; unused directives fail compilation. The existing local TypeScript compiler is tooling only, not a sibling source dependency.
 
-[Verification specification](../verification/architecture/scaffold.md) owns the expected corridor and evidence limits; current run reports are separate evidence.
+The artifact allowlist excludes context, agent materials and tests. No runtime imports of interfaces or network access are needed. No full Gate/Office/Desk group suites apply to this declaration-only iteration. [Verification specification](../verification/architecture/scaffold.md) owns interpretation and limits.

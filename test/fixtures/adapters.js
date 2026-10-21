@@ -1,0 +1,46 @@
+/** @type {Pde_Desk_Api_ResourceAdapter} */
+export const multiple = {
+    operations: [{
+        code: 'read_value',
+        definition: {format: 'urn:pde:definition:json-schema:1', document: {
+            description: 'Read a fixed value.', input: {type: 'object'}, output: {type: 'number'}
+        }},
+        timeoutMs: 1000,
+        async execute(args, context) {
+            return {outcome: 'execution-success', data: 42,
+                evidence: {origin: 'desk', effects: 'none', reason: 'Value read.'}};
+        }
+    }, {
+        code: 'native_value',
+        definition: {format: 'urn:example:definition:1', document: {description: 'Native export.'}},
+        execute() {
+            return {outcome: 'unknown-outcome',
+                evidence: {origin: 'resource', effects: 'possible', reason: 'Resource disconnected.'}};
+        }
+    }]
+};
+
+/** @type {Pde_Desk_Api_ResourceAdapter[]} */
+export const adapters = [multiple];
+/** @type {Pde_Desk_Api_ExecutionResult} */
+export const error = {outcome: 'execution-error', data: {message: 'Resource refused completion.'},
+    evidence: {origin: 'resource', effects: 'confirmed', reason: 'An earlier effect committed.'}};
+
+/** @type {Pde_Desk_Api_ResourceOperation} */
+// @ts-expect-error Every Operation requires its own executor.
+const missingExecutor = {code: 'missing', definition: multiple.operations[0].definition};
+/** @type {Pde_Desk_Api_ResourceOperation} */
+// @ts-expect-error A complete Definition is mandatory.
+const missingDefinition = {code: 'missing', execute: multiple.operations[0].execute};
+/** @type {Pde_Desk_Api_ExecutionResult} */
+// @ts-expect-error No additional outcome states.
+const invalidOutcome = {outcome: 'partial-success', data: null, evidence: {origin: 'desk', effects: 'none', reason: 'Read.'}};
+/** @type {Pde_Desk_Api_ExecutionResult} */
+// @ts-expect-error Success requires Resource data.
+const missingData = {outcome: 'execution-success', evidence: {origin: 'desk', effects: 'none', reason: 'Read.'}};
+/** @type {Pde_Desk_Api_ExecutionResult} */
+// @ts-expect-error Confirmed nonexecution cannot assert possible effects.
+const contradictoryNonexecution = {outcome: 'not-executed', evidence: {origin: 'desk', effects: 'possible', reason: 'Disconnected.'}};
+/** @type {Pde_Desk_Api_ExecutionResult} */
+// @ts-expect-error Uncertainty cannot assert absence of effects.
+const contradictoryUnknown = {outcome: 'unknown-outcome', evidence: {origin: 'desk', effects: 'none', reason: 'No response.'}};

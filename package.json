@@ -2,7 +2,7 @@
   "name": "@flancer32/pde-desk-api",
   "version": "0.1.0",
   "private": true,
-  "description": "Public contracts for user-authored Resource adapters. Scaffold only.",
+  "description": "Type-only public contracts for user-authored Resource adapters.",
   "type": "module",
   "license": "Apache-2.0",
   "repository": {

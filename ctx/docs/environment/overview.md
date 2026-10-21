@@ -3,6 +3,6 @@
 - Path: `ctx/docs/environment/overview.md`
 - Changed: `20261021`
 
-Node 24+, npm, installed adsm-ctx, teqfw-platform and teqfw-esm-validator. Explicit npm ci/bootstrap may fetch locked Git dependencies. Ordinary verification uses offline package installation from artifacts and installed dependency tarballs. No sibling checkout or GitHub request is required after installation.
+Node 24+, npm, installed adsm-ctx, teqfw-platform and teqfw-esm-validator. npm ci installs the locked development tools. Ordinary verification uses an offline temporary package installation and the local TypeScript compiler; no GitHub request or sibling checkout is required afterward.
 
-Browser code uses only qualified platform capabilities; Node delivery is development-only. .env remains ignored and secret-free; packed artifacts exclude ctx/, .agents/ and tests. Production deployment, persistence and clock drift remain unqualified.
+The public API has no runtime modules or platform dependencies. Browser, Node HTTP and Mobile integrations are not implemented or qualified by these types. Packed artifacts exclude ctx/, .agents/, tests and secrets.
