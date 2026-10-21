@@ -1,0 +1,11 @@
+# pde-desk-api
+
+Read `.agents/skills/project-conventions/SKILL.md`, `ctx/AGENTS.md`, `ctx/docs/filesystem.md` and `ctx/docs/ai-intro.md` before changes. This repository owns exactly `@flancer32/pde-desk-api` and its context in one Git history.
+
+Canonical design: [Package architecture](https://github.com/flancer32/pde-skill/blob/96400f5410eaf5d913e94bb7b02181ae8cc689da/skills/pde-skill/references/implementation/package-architecture.md), [TeqFW strategy](https://github.com/flancer32/pde-skill/blob/96400f5410eaf5d913e94bb7b02181ae8cc689da/skills/pde-skill/references/implementation/teqfw.md), [Desk component](https://github.com/flancer32/pde-skill/blob/96400f5410eaf5d913e94bb7b02181ae8cc689da/skills/pde-skill/references/components/desk.md), [Mount lifecycle](https://github.com/flancer32/pde-skill/blob/96400f5410eaf5d913e94bb7b02181ae8cc689da/skills/pde-skill/references/contracts/desk-mount-lifecycle.md), [Invocation contract](https://github.com/flancer32/pde-skill/blob/96400f5410eaf5d913e94bb7b02181ae8cc689da/skills/pde-skill/references/contracts/invocation-execution.md), [trust](https://github.com/flancer32/pde-skill/blob/96400f5410eaf5d913e94bb7b02181ae8cc689da/skills/pde-skill/references/contracts/trust-establishment.md). Keep local context package-specific; canonical PDE meaning belongs to pde-skill. Apply installed `adsm-ctx` and `teqfw-platform` skills. Read relevant normative contracts before implementation; do not promote this scaffold into a domain API.
+
+Work on main, inspect local and upstream state, preserve existing work and use only safe fast-forwards. Communicate in Russian; write code, documentation, comments, identifiers and commits in English. Explain production dependencies before adding them. Commit and push only with explicit task authorization. Do not publish packages without separate authorization.
+
+`Pde_Desk_Api_` is reserved only; no runtime mapping or executable component exists. Target: Platform-neutral type-only contract package. Excluded: Runtime components, DI registration, Desk Core internals and a mandatory pde-resource-* family.
+
+Run checks specified in `ctx/docs/verification/architecture/scaffold.md` after changes; report actual outcomes and limits. Run every gh command with escalated sandbox permissions; never read, print, export or replace tokens.
