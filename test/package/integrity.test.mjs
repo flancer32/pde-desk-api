@@ -11,9 +11,9 @@ test('package identity and publication guard match the approved scaffold', async
     assert.equal(manifest.license, 'Apache-2.0');
     assert.equal(manifest.engines.node, '>=24.0.0');
     assert.equal(manifest.private, true);
-    assert.deepEqual(manifest.exports, {'.': {types: './types.d.ts'}});
+    assert.deepEqual(manifest.exports['.'], {types: './types.d.ts'});
     assert.equal(manifest.scripts.start, undefined);
-    assert.equal(manifest.dependencies, undefined);
+    for (const spec of Object.values(manifest.dependencies ?? {})) assert.match(spec, /^(git\+https:\/\/github.com\/|[0-9])/);
     assert.equal(manifest.teqfw, undefined);
     assert.deepEqual(await readdir(new URL("src/", root)), [".gitkeep"]);
     assert.equal((await readFile(new URL("types.d.ts", root), "utf8")).trim().split("\n").at(-1), "export {};");

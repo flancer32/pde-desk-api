@@ -1,27 +1,14 @@
-# Scaffold Verification
+# Repository and Group Verification
 
 - Path: `ctx/docs/verification/architecture/scaffold.md`
 - Changed: `20261021`
 
-Primary target: [package architecture](../../architecture/structure.md) and [decisions](../../architecture/decisions.md). Secondary targets: [code](../../code/overview.md) and [environment](../../environment/overview.md).
+Primary target: [implementation boundary](../../architecture/overview.md). Secondary targets: [code](../../code/overview.md), [environment](../../environment/overview.md).
 
-## Expected corridor
+`npm run verify` orchestrates applicable local tests, type checking, namespace topology, ESM module/type-map checking, ADSM validation, package packing and source boundaries. The public factory/capability tests and packed consumers cover actual implementation: Type-only scaffold with empty declarations. No executable generic adapter contract has been approved.
 
-Exactly `@flancer32/pde-desk-api`, private version 0.1.0, Apache-2.0, ESM, Node >=24; required context, declarations, source and tests exist. `Pde_Desk_Api_` is reserved only; no runtime mapping or executable component exists. No PDE functionality or operational start script exists.
+Prerequisites: explicit locked install and the installed validator CLIs. src/ TeqFW topology/form and ordinary lib/ source syntax/platform checks have separate scopes. Installed consumers use tarballs, not copied production source or sibling imports. Type-only API checks do not require invented runtime components.
 
-## Acquisition and prerequisites
+Passing PackageInfo tests proves identity only. Local mocked collaborator tests do not prove cryptography; genuine signed cross-package exchanges belong to the designated App group, Wire cryptography to Wire. Browser-specific field qualification requires real browser evidence. Deferred: Executable generic registration/Definition/execution handoff contract and consumer guarantees.
 
-Use Node 24+, npm ci and installed validation CLIs. Maintainers can execute these locally; network install and Git pushes require the environment's permissions.
-
-- npm test: real manifest and type-only integrity assertions.
-- npm run typecheck: compiler checks of actual source/tests/declarations without emission.
-- npm run check:context: adsm-ctx validate; classify errors and warnings separately.
-- npm run check:platform: teqfw-platform .; inspect JSON valid and every violation. Type-only package: no runtime plugin mapping is required. The installed validator accepts an empty test/unit root retained by .gitkeep; no runtime-plugin exemption is needed. Never add fake code to satisfy tooling.
-- npm run check:esm: teqfw-esm-validator .; validate source form and package type-map integrity.
-- npm run pack:check: inspect actual tarball filenames; only package.json, README.md, LICENSE, CHANGELOG.md, types.d.ts are allowed. Never include ctx/, .agents/, local .env, secrets or unrelated private files.
-- git check-ignore .env must succeed; git ls-files .env must be empty. Verify required files, untracked .env existence, staged filenames and git diff --check.
-- Before push, commit only reviewed scaffold files on main. After push, compare remote main SHA with HEAD and require a clean worktree.
-
-## Interpretation and lifecycle
-
-Passing checks proves scaffold integrity only. It does not prove PDE conformance, protocol behavior, authentication, storage isolation, key custody or a deployable browser/Node application. Re-run applicable checks whenever source, metadata, context, compiler settings or packaging changes. Preserve failures as actual run evidence; do not weaken contracts to silence tools.
+Re-run L1 for changes to owned behavior, exports, dependencies or context; Group Full for changed cross-package contracts. Inspect actual packed allowlists and git diff --check before authorized commits. Never package environment secrets or private context.
