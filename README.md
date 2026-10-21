@@ -23,7 +23,8 @@ export const echo = {
             }
         },
         execute(args, context) {
-            if (typeof args.text !== 'string' || Object.keys(args).length !== 1) {
+            if (args === null || typeof args !== 'object' || Array.isArray(args)
+                || typeof args.text !== 'string' || Object.keys(args).length !== 1) {
                 return {
                     outcome: 'not-executed',
                     evidence: {origin: 'desk', effects: 'none', reason: 'Expected only a text string.'}
@@ -40,7 +41,7 @@ export const echo = {
 };
 ```
 
-The example is a contract illustration, not a Desk runtime integration. Validate actual arguments in the adapter; declaring a Definition does not run its schema.
+The example is a contract illustration, not a Desk runtime integration. Wire v1 permits general I-JSON Invocation arguments: objects, arrays, strings, numbers, booleans and null. A particular Operation Definition may restrict that domain; the mandatory baseline JSON Schema Definition requires an object input. Resource-specific input validation belongs to the adapter. Structural TypeScript declarations do not perform runtime JSON Schema validation. Future Desk Core dispatch must preserve the original JSON argument structure.
 
 For JSDoc aliases, include this package's declarations in the consumer program. For example, after installation:
 
@@ -64,7 +65,7 @@ The five concepts are also named type exports at the package root (`ResourceAdap
 | Type | Meaning |
 | --- | --- |
 | ResourceAdapter | An `operations` collection, with no adapter Code, lifecycle or independent authorization identity. |
-| ResourceOperation | Stable `code`, required `definition` and `execute`, optional `timeoutMs`. Executor accepts JSON object arguments and context, returning `ExecutionResult \| Promise<ExecutionResult>`. |
+| ResourceOperation | Stable `code`, required `definition` and `execute`, optional `timeoutMs`. Executor accepts `JsonValue` arguments and context, returning `ExecutionResult \| Promise<ExecutionResult>`. |
 | OperationDefinition | Complete Wire v1 `{format, document}` export. `document` is I-JSON; no internal JSON Schema model is imposed. |
 | ExecutionContext | Only `invocationId`, the Gate-assigned UUID for correlation. It provides neither authority nor idempotency. |
 | ExecutionResult | One explicit final outcome, Resource data where applicable, and existing Wire `evidence` fields `origin`, `reason`, `effects`. |

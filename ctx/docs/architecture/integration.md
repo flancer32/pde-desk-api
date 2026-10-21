@@ -7,6 +7,8 @@ The root package export is type-only. Consumers may load the canonical declarati
 
 The future Desk App Composition Root supplies ResourceAdapter[] to Desk Core. Multiple Operations in multiple adapters form one Desk API: Code uniqueness is global to that API. Declarations do not enforce Code syntax, uniqueness, complete Definition validity or factual execution evidence. Runtime validation and duplicate rejection belong to Desk Core integration.
 
+Wire v1 permits general I-JSON Invocation arguments; an Operation Definition may restrict them, including the mandatory baseline object input. Future Desk Core dispatch preserves the original argument structure.
+
 Adapters own Definitions, argument validation, Resource credentials/configuration, interaction, business results and Resource concurrency. Desk Core owns catalog/resolution, Trust/Mount Grants, Admission/replay, execution coordination, signed results and authorized Snapshot publication. Desk App owns selection/configuration and runtime composition. Adapter identity grants no PDE authority.
 
 ExecutionContext exposes only invocationId. No keys, Grant state, Gate Credentials, OAuth2 tokens, authority methods, signing or transport internals cross this boundary. Sync/Promise support alone resolves neither current authorization before Resource interaction nor revocation and Person confirmation during admitted processing.

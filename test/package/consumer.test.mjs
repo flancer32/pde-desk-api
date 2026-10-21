@@ -7,7 +7,7 @@ import {fileURLToPath} from 'node:url';
 import {execFileSync} from 'node:child_process';
 
 const root = fileURLToPath(new URL('../../', import.meta.url));
-test('installed declarations type-check README Echo, multiple Operations and essential negative cases', async () => {
+test('installed declarations type-check README Echo, full JSON arguments, multiple Operations and essential negative cases', async () => {
     const dir = await mkdtemp(join(tmpdir(), 'pde-adapter-consumer-'));
     const env = {...process.env}; delete env.npm_config_allow_scripts;
     const run = (cmd, args, cwd = dir) => execFileSync(cmd, args, {cwd, env, encoding: 'utf8', stdio: 'pipe'});
@@ -24,9 +24,16 @@ test('installed declarations type-check README Echo, multiple Operations and ess
         await writeFile(join(dir, 'echo.js'), example[1]);
         await copyFile(join(root, 'test/fixtures/adapters.js'), join(dir, 'adapters.js'));
         await writeFile(join(dir, 'composition.js'), `import {echo} from './echo.js';
-            import {multiple} from './adapters.js';
+            import {multiple, stringInput, arrayInput} from './adapters.js';
             /** @type {Pde_Desk_Api_ResourceAdapter[]} */
-            export const adapters = [echo, multiple];
+            export const adapters = [echo, multiple, stringInput, arrayInput];
+            const context = {invocationId: '00000000-0000-4000-8000-000000000000'};
+            echo.operations[0].execute({text: 'Echo'}, context);
+            stringInput.operations[0].execute('Text', context);
+            arrayInput.operations[0].execute([1, 'two', null], context);
+            /** @type {Pde_Desk_Api_JsonValue[]} */
+            const argumentsByKind = [{text: 'Echo'}, [1, {nested: true}], 'Text', 42, true, null];
+            for (const args of argumentsByKind) multiple.operations[0].execute(args, context);
         `);
         await writeFile(join(dir, 'jsconfig.json'), JSON.stringify({compilerOptions: {
             allowJs: true, checkJs: true, strict: true, noEmit: true, skipLibCheck: false,
@@ -35,18 +42,21 @@ test('installed declarations type-check README Echo, multiple Operations and ess
         }, include: ['*.js']}));
         // Assert named exports as well as the ambient JSDoc aliases used by the examples.
         await writeFile(join(dir, 'exports.ts'), `import type {
-            ResourceAdapter, ResourceOperation, OperationDefinition, ExecutionContext, ExecutionResult
+            ResourceAdapter, ResourceOperation, OperationDefinition, ExecutionContext, ExecutionResult, JsonValue
         } from '@flancer32/pde-desk-api';
         const adapter: ResourceAdapter = {operations: []};
         const operation: ResourceOperation | undefined = adapter.operations[0];
         const definition: OperationDefinition | undefined = operation?.definition;
         const context: ExecutionContext = {invocationId: '00000000-0000-4000-8000-000000000000'};
-        const result: ExecutionResult | Promise<ExecutionResult> | undefined = operation?.execute({}, context);
+        function executeJson(args: JsonValue): ExecutionResult | Promise<ExecutionResult> | undefined {
+            return operation?.execute(args, context);
+        }
+        const result = executeJson(null);
         `);
         const compiler = join(root, 'node_modules/typescript/bin/tsc');
         run(process.execPath, [compiler, '-p', 'jsconfig.json']);
         run(process.execPath, [compiler, '--strict', '--noEmit', '--module', 'nodenext', '--moduleResolution', 'nodenext', 'exports.ts']);
-        console.log('Installed artifact: README Echo, sync/async multi-Operation adapters, named exports, six negative type checks passed.');
+        console.log('Installed artifact: README Echo, string/array adapters, full JsonValue arguments, sync/async Operations, named exports, six negative type checks passed.');
     } catch (error) {
         if (error && typeof error === 'object' && 'stdout' in error) console.error(String(error.stdout));
         throw error;

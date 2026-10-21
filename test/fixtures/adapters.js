@@ -44,3 +44,35 @@ const contradictoryNonexecution = {outcome: 'not-executed', evidence: {origin: '
 /** @type {Pde_Desk_Api_ExecutionResult} */
 // @ts-expect-error Uncertainty cannot assert absence of effects.
 const contradictoryUnknown = {outcome: 'unknown-outcome', evidence: {origin: 'desk', effects: 'none', reason: 'No response.'}};
+
+/** @type {Pde_Desk_Api_ResourceAdapter} */
+export const stringInput = {
+    operations: [{
+        code: 'string_value',
+        definition: {format: 'urn:example:definition:1', document: {input: 'string'}},
+        execute(args) {
+            if (typeof args !== 'string') {
+                return {outcome: 'not-executed',
+                    evidence: {origin: 'desk', effects: 'none', reason: 'Expected a string.'}};
+            }
+            return {outcome: 'execution-success', data: args.toUpperCase(),
+                evidence: {origin: 'desk', effects: 'none', reason: 'String returned.'}};
+        }
+    }]
+};
+
+/** @type {Pde_Desk_Api_ResourceAdapter} */
+export const arrayInput = {
+    operations: [{
+        code: 'array_value',
+        definition: {format: 'urn:example:definition:1', document: {input: 'array'}},
+        execute(args) {
+            if (!Array.isArray(args)) {
+                return {outcome: 'not-executed',
+                    evidence: {origin: 'desk', effects: 'none', reason: 'Expected an array.'}};
+            }
+            return {outcome: 'execution-success', data: args.length,
+                evidence: {origin: 'desk', effects: 'none', reason: 'Array length returned.'}};
+        }
+    }]
+};

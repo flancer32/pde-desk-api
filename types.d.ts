@@ -22,7 +22,7 @@ declare global {
         | {outcome: 'unknown-outcome'; data?: Pde_Desk_Api_JsonValue;
             evidence: {origin: 'desk' | 'resource' | 'unknown'; reason: string; effects: 'possible' | 'confirmed' | 'unknown'}};
 
-    /** JSON-compatible Resource data. I-JSON limits still require runtime validation. */
+    /** JSON-compatible arguments and Resource data. I-JSON limits still require runtime validation. */
     type Pde_Desk_Api_JsonValue = null | boolean | number | string | Pde_Desk_Api_JsonValue[] | {[key: string]: Pde_Desk_Api_JsonValue};
 
     /** Complete Wire v1 export, independent of the adapter's internal model. */
@@ -49,7 +49,7 @@ declare global {
         timeoutMs?: number;
         /** Validate arguments before Resource interaction. No automatic retries.
          * Promise support alone does not coordinate current Grants or Person confirmation. */
-        execute: (args: {[key: string]: Pde_Desk_Api_JsonValue}, context: Pde_Desk_Api_ExecutionContext) => Pde_Desk_Api_ExecutionResult | Promise<Pde_Desk_Api_ExecutionResult>;
+        execute: (args: Pde_Desk_Api_JsonValue, context: Pde_Desk_Api_ExecutionContext) => Pde_Desk_Api_ExecutionResult | Promise<Pde_Desk_Api_ExecutionResult>;
     };
 }
 
