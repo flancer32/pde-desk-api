@@ -35,7 +35,8 @@
     "check:platform": "teqfw-platform .",
     "check:esm": "teqfw-esm-validator .",
     "pack:check": "npm pack --dry-run",
-    "verify": "npm run test && npm run typecheck && npm run check:platform && npm run check:esm && npm run check:context && npm run pack:check"
+    "verify": "npm run test && npm run typecheck && npm run check:platform && npm run check:esm && npm run check:context && npm run pack:check",
+    "verify:fast": "npm run typecheck"
   },
   "devDependencies": {
     "@types/node": "24.19.2",
