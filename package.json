@@ -39,7 +39,7 @@
     "verify:fast": "npm run typecheck"
   },
   "devDependencies": {
-    "@types/node": "24.19.2",
-    "typescript": "5.9.3"
+    "@types/node": ">=24.19.2 <25.0.0",
+    "typescript": ">=5.9.3 <6.0.0"
   }
 }
