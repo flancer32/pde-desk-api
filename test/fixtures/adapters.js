@@ -3,9 +3,8 @@ export const multiple = {
     operations: [{
         code: 'read_value',
         definition: {format: 'urn:pde:definition:json-schema:1', document: {
-            description: 'Read a fixed value.', input: {type: 'object'}, output: {type: 'number'}
+            description: 'Read a fixed value.', inputSchema: {type: 'object'}, outputSchema: {type: 'number'}, timeoutMs: 1000
         }},
-        timeoutMs: 1000,
         async execute(args, context) {
             return {outcome: 'execution-success', data: 42,
                 evidence: {origin: 'desk', effects: 'none', reason: 'Value read.'}};

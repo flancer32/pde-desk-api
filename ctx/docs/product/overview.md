@@ -1,10 +1,6 @@
-# Package Purpose
+# Public Resource Adapter Contract
 
 - Path: `ctx/docs/product/overview.md`
-- Changed: `20261021`
+- Changed: `20261030`
 
-Public Resource adapter contracts. This repository owns exactly `@flancer32/pde-desk-api`, a private, unpublished type-only package.
-
-Phase II.3.2 implements five public concepts: ResourceAdapter, ResourceOperation, OperationDefinition, ExecutionContext and ExecutionResult. JavaScript/JSDoc consumers can describe multiple adapters and Operations with individual synchronous or Promise-returning executors. No runtime Adapter support is implemented.
-
-Runtime components, DI registration, Desk Core internals and a mandatory pde-resource-* family are excluded. The canonical [Desk component](https://github.com/flancer32/pde-skill/blob/main/skills/pde-skill/references/components/desk.md) owns PDE meaning. Package tests prove declarations and installed consumption, not network conformance.
+This package owns the small platform-independent Resource Adapter programming boundary. Resource developers supply Operation Definitions, argument validation and execution outcomes. Infrastructure owns signing, transport, enrollment and Desk Policies. The [canonical package architecture](https://github.com/flancer32/pde-skill/blob/main/skills/pde-skill/references/implementation/package-architecture.md#resource-adapter-boundary) owns PDE meaning.

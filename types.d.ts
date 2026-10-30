@@ -25,12 +25,12 @@ declare global {
     /** JSON-compatible arguments and Resource data. I-JSON limits still require runtime validation. */
     type Pde_Desk_Api_JsonValue = null | boolean | number | string | Pde_Desk_Api_JsonValue[] | {[key: string]: Pde_Desk_Api_JsonValue};
 
-    /** Complete Wire v1 export, independent of the adapter's internal model. */
+    /** Complete current PDE export, independent of the adapter's internal model. */
     type Pde_Desk_Api_OperationDefinition = {
         /** Absolute format URI; baseline: urn:pde:definition:json-schema:1. Never fetched. */
         format: string;
         /** Complete format-specific I-JSON document, including constraints and extensions. */
-        document: Pde_Desk_Api_JsonValue;
+        document: {[key: string]: Pde_Desk_Api_JsonValue};
     };
 
     /** Statically supplied by the Composition Root; no independent PDE identity. */
@@ -44,11 +44,8 @@ declare global {
          * Types cannot enforce syntax, semantic stability or runtime uniqueness. */
         code: string;
         definition: Pde_Desk_Api_OperationDefinition;
-        /** Nonnegative safe integer milliseconds for Gate timeout selection, not cancellation.
-         * Desk Admission and Gate waiting use the existing deadline contract. */
-        timeoutMs?: number;
         /** Validate arguments before Resource interaction. No automatic retries.
-         * Promise support alone does not coordinate current Grants or Person confirmation. */
+         * Promise support alone does not coordinate current Desk Policy or Person confirmation. */
         execute: (args: Pde_Desk_Api_JsonValue, context: Pde_Desk_Api_ExecutionContext) => Pde_Desk_Api_ExecutionResult | Promise<Pde_Desk_Api_ExecutionResult>;
     };
 }
