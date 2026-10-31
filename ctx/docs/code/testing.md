@@ -1,7 +1,7 @@
 # Test Layout
 
 - Path: `ctx/docs/code/testing.md`
-- Changed: `20261021`
+- Changed: `20261031`
 
 When full L1 is selected, run `npm run verify` and `npm pack --dry-run` after installing the committed dependency graph. node:test owns test/package; TypeScript checks declarations and JavaScript/JSDoc fixtures without transpilation.
 
@@ -17,6 +17,6 @@ Select checks using the [canonical verification policy](https://github.com/flanc
 npm run typecheck
 ```
 
-Public Resource Adapter declarations and existing JavaScript/JSDoc consumer fixture, including expected diagnostics; packed consumer remains L1. This bounded check does not replace full L1 or cross-package qualification. Documentation-only edits use context/affected-reference validation and `git diff --check` without unrelated runtime suites. Deep behavior checks stay at their owner; signatures, authority, Grants, replay, durable state and uncertainty changes require their targeted negative/failure coverage.
+Public Resource Adapter declarations and existing JavaScript/JSDoc consumer fixture, including expected diagnostics; packed consumer remains L1. This bounded check does not replace full L1 or cross-package qualification. Documentation-only edits use context/affected-reference validation and `git diff --check` without unrelated runtime suites. Deep behavior checks stay at their owner; signatures, authority, Desk-local Policies, replay, durable state and uncertainty changes require their targeted negative/failure coverage.
 
 `npm run verify` retains the complete L1 suite. This package owns no App group command; select the relevant consuming App smoke for integration changes and targeted L3 only for cross-boundary risk. Report exact commands/results and omitted levels.
