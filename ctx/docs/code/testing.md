@@ -1,7 +1,8 @@
 # Test Layout
 
 - Path: `ctx/docs/code/testing.md`
-- Changed: `20261031`
+- Template Version: `20261104`
+- Changed: `20261105`
 
 When full L1 is selected, run `npm run verify` and `npm pack --dry-run` after installing the committed dependency graph. node:test owns test/package; TypeScript checks declarations and JavaScript/JSDoc fixtures without transpilation.
 
@@ -20,3 +21,7 @@ npm run typecheck
 Public Resource Adapter declarations and existing JavaScript/JSDoc consumer fixture, including expected diagnostics; packed consumer remains L1. This bounded check does not replace full L1 or cross-package qualification. Documentation-only edits use context/affected-reference validation and `git diff --check` without unrelated runtime suites. Deep behavior checks stay at their owner; signatures, authority, Desk-local Policies, replay, durable state and uncertainty changes require their targeted negative/failure coverage.
 
 `npm run verify` retains the complete L1 suite. This package owns no App group command; select the relevant consuming App smoke for integration changes and targeted L3 only for cross-boundary risk. Report exact commands/results and omitted levels.
+
+## Verification Target Boundary
+
+Keep executable test organization, framework conventions, fixtures, and isolation at the code level. A durable specification under `ctx/docs/verification/` states its primary declared target, observable expectation, applicability, interpretation limits, and blind spots. Distinguish project health checks from product verification; use the project-specific scope and limits above and the `adsm-ctx` testing and verification guidance.

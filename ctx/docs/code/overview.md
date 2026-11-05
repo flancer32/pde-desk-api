@@ -1,7 +1,8 @@
 # Code and Public Consumption
 
 - Path: `ctx/docs/code/overview.md`
-- Changed: `20261021`
+- Template Version: `20260605`
+- Changed: `20261105`
 
 types.d.ts declares the five public concepts, supporting JsonValue and their Pde_Desk_Api_ aliases. Keep all contracts here; do not add runtime modules to host interfaces. src/ remains empty and has no namespace mapping.
 
