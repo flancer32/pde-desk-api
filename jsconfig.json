@@ -6,6 +6,7 @@
     "moduleResolution": "nodenext",
     "noEmit": true,
     "skipLibCheck": true,
+    "strict": true,
     "target": "ESNext",
     "types": [
       "node"
@@ -15,6 +16,8 @@
     "bin",
     "src",
     "test",
-    "types.d.ts"
+    "types.d.ts",
+    "node_modules/@flancer32",
+    "node_modules/@teqfw"
   ]
 }
