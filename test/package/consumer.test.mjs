@@ -12,7 +12,8 @@ test('installed declarations type-check README Echo, full JSON arguments, multip
     const env = {...process.env}; delete env.npm_config_allow_scripts;
     const run = (cmd, args, cwd = dir) => execFileSync(cmd, args, {cwd, env, encoding: 'utf8', stdio: 'pipe'});
     try {
-        const [pack] = JSON.parse(run('npm', ['pack', '--ignore-scripts', '--json', '--pack-destination', dir], root));
+        const packed = JSON.parse(run('npm', ['pack', '--ignore-scripts', '--json', '--pack-destination', dir], root));
+        const pack = Array.isArray(packed) ? packed[0] : Object.values(packed)[0];
         assert.deepEqual(pack.files.map(file => file.path).sort(),
             ['CHANGELOG.md', 'LICENSE', 'README.md', 'package.json', 'types.d.ts']);
         await writeFile(join(dir, 'package.json'), JSON.stringify({private: true, type: 'module'}));
