@@ -2,25 +2,19 @@
 
 - Path: `ctx/docs/code/testing.md`
 - Template Version: `20261104`
-- Changed: `20261105`
+- Changed: `20261116`
 
-When full L1 is selected, run `npm run verify` and `npm pack --dry-run` after installing the committed dependency graph. node:test owns test/package; TypeScript checks declarations and JavaScript/JSDoc fixtures without transpilation.
+Project testing checks package health and engineering conventions; product verification checks the declared Resource Adapter contract against the [verification specification](../verification/architecture/scaffold.md). Select the smallest useful check for the changed responsibility and risk. Do not infer runtime authorization or execution from declaration checks.
 
-The installed-consumer test packs the actual package, installs it offline into an isolated temporary directory and resolves its declarations through installed metadata. It type-checks the packed README Echo example, multiple Operations with sync and Promise executors, multiple adapter composition and named exports. Object Echo, string and array adapters plus calls with every JsonValue variant verify the full argument domain. Ten @ts-expect-error checks reject missing executor, missing Definition, invalid outcome, missing success data, contradictory nonexecution, contradictory unknown effects, missing Consumer identity and writes to read-only identity fields; unused directives fail compilation. The existing local TypeScript compiler is tooling only, not a sibling source dependency.
+`npm test` is a very fast local package-health smoke using the installed graph, without network access, temporary installations or end-to-end scenarios. Use focused `test:*` commands for other project checks where useful. `npm run verify` checks the minimal primary product scenario; additional product scenarios may use `verify:*`. Avoid indiscriminate aggregates and duplicate checks. Document each command's actual coverage and prerequisites.
 
-The artifact allowlist excludes context, agent materials and tests. No runtime imports of interfaces or network access are needed. No full Gate/Office/Desk group suites apply to this declaration-only iteration. [Verification specification](../verification/architecture/scaffold.md) owns interpretation and limits.
+The installed-consumer test in `test/package/consumer.test.mjs` packs the package, installs it offline in an isolated temporary directory and checks its public declarations and README example with the local TypeScript compiler. This is a separately selectable artifact check, not part of the intended `npm test` smoke. JavaScript/JSDoc fixtures in `test/fixtures/` support type checks and are not standalone runtime tests. Keep useful public contract and artifact coverage when changing command boundaries; select the artifact check when its boundary matters.
 
-## Local Fast and Scope Selection
+## Selection and Limits
 
-Select checks using the [canonical verification policy](https://github.com/flancer32/pde-skill/blob/main/skills/pde-skill/references/implementation/verification-and-compatibility.md); external standards follow the [modern-first strategy](https://github.com/flancer32/pde-skill/blob/main/skills/pde-skill/references/implementation/teqfw.md#modern-first-external-standards). After explicit locked installation, routine L0 is `npm run verify:fast`:
+Select checks using the [canonical verification policy](https://github.com/flancer32/pde-skill/blob/main/skills/pde-skill/references/implementation/verification-and-compatibility.md); external standards follow the [modern-first strategy](https://github.com/flancer32/pde-skill/blob/main/skills/pde-skill/references/implementation/teqfw.md#modern-first-external-standards). `npm run typecheck` checks public declarations and JavaScript/JSDoc fixtures, including expected diagnostics, without transpilation. The commands actually available are defined by `package.json`; their implementation must converge on the command boundaries above. Documentation-only edits use context/affected-reference validation and `git diff --check` without unrelated runtime suites. Deep behavior checks stay with their runtime owner.
 
-```bash
-npm run typecheck
-```
-
-Public Resource Adapter declarations and existing JavaScript/JSDoc consumer fixture, including expected diagnostics; packed consumer remains L1. This bounded check does not replace full L1 or cross-package qualification. Documentation-only edits use context/affected-reference validation and `git diff --check` without unrelated runtime suites. Deep behavior checks stay at their owner; signatures, authority, Desk-local Policies, replay, durable state and uncertainty changes require their targeted negative/failure coverage.
-
-`npm run verify` retains the complete L1 suite. This package owns no App group command; select the relevant consuming App smoke for integration changes and targeted L3 only for cross-boundary risk. Report exact commands/results and omitted levels.
+The artifact allowlist excludes context, agent materials and tests. This declaration-only package owns no Gate/Office/Desk group suite. Select a relevant consuming App smoke for affected integrations and targeted cross-boundary checks only where risk requires them. Report commands, results and omitted coverage without treating a smoke as full qualification.
 
 ## Verification Target Boundary
 
