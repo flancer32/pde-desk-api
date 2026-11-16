@@ -101,8 +101,8 @@ Install development dependencies with `npm install`. Canonical [package architec
 | Command | Purpose |
 | --- | --- |
 | `npm test` | Fast, offline package-health smoke; checks that the private package exposes its type declarations. |
-| `npm run verify` | Checks the public Resource Adapter contract using TypeScript and JavaScript/JSDoc fixtures, including expected errors. Requires installed development dependencies. |
+| `npm run verify` | Checks JavaScript/JSDoc fixtures against the public types, including expected errors; skips internal declaration-file checks. Requires installed development dependencies. |
 | `npm run test:context` | Validate the project context using the globally installed `adsm-ctx`. |
-| `npm run verify:artifact` | Packs and installs the package offline in a temporary directory, then checks the README example and named exports as an installed consumer. Requires npm and the local TypeScript compiler. |
+| `npm run verify:artifact` | Packs and installs the package offline, checks declarations, named exports and the README example, then executes the example's successful path. Requires npm and the local TypeScript compiler. |
 
-These checks establish package and type-contract properties; they do not establish Resource execution, authorization or interoperability. Select checks by the [canonical verification policy](https://github.com/flancer32/pde-skill/blob/main/skills/pde-skill/references/implementation/verification-and-compatibility.md); see [local commands and limits](ctx/docs/code/testing.md). Standards follow the [modern-first strategy](https://github.com/flancer32/pde-skill/blob/main/skills/pde-skill/references/implementation/teqfw.md#modern-first-external-standards).
+These checks establish package and type-contract properties and exercise the standalone README example; they do not establish integration with Desk, authorization or interoperability. Select checks by the [canonical verification policy](https://github.com/flancer32/pde-skill/blob/main/skills/pde-skill/references/implementation/verification-and-compatibility.md); see [local commands and limits](ctx/docs/code/testing.md). Standards follow the [modern-first strategy](https://github.com/flancer32/pde-skill/blob/main/skills/pde-skill/references/implementation/teqfw.md#modern-first-external-standards).

@@ -10,6 +10,7 @@ Relate current package declarations to bounded executable observations; do not c
 ## Level Map
 
 - `architecture/` — durable architecture verification specifications.
+- `product/` — durable product verification specifications.
 - `AGENTS.md` — verification routing.
 
 ## Level Boundary

@@ -7,7 +7,7 @@ import {fileURLToPath} from 'node:url';
 import {execFileSync} from 'node:child_process';
 
 const root = fileURLToPath(new URL('../../', import.meta.url));
-test('installed package exposes types for the README adapter and named imports', async () => {
+test('installed package supports the README adapter and named imports', async () => {
     const dir = await mkdtemp(join(tmpdir(), 'pde-adapter-consumer-'));
     const env = {...process.env}; delete env.npm_config_allow_scripts;
     /** @param {string} cmd @param {string[]} args @param {string} [cwd] @returns {string} */
@@ -47,6 +47,16 @@ test('installed package exposes types for the README adapter and named imports',
         `);
         const compiler = join(root, 'node_modules/typescript/bin/tsc');
         run(process.execPath, [compiler, '-p', 'tsconfig.json']);
+        const result = JSON.parse(run(process.execPath, ['--input-type=module', '-e', `
+            import {echo} from './echo.js';
+            const context = {invocationId: 'invocation-1', consumer: {
+                gateId: 'gate-1', accountId: 'account-1', consumerAccessId: 'access-1'
+            }};
+            console.log(JSON.stringify(await echo.operations[0].execute({text: 'Hello'}, context)));
+        `]));
+        assert.equal(result.outcome, 'execution-success');
+        assert.equal(result.data, 'Hello');
+        assert.equal(result.evidence.effects, 'none');
     } catch (error) {
         if (error && typeof error === 'object' && 'stdout' in error) console.error(String(error.stdout));
         throw error;
