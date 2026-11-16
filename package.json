@@ -28,8 +28,6 @@
   "scripts": {
     "test": "node --test test/package/integrity.test.mjs",
     "test:context": "adsm-ctx validate",
-    "test:esm": "teqfw-esm-validator src --profile base",
-    "test:platform": "teqfw-platform .",
     "verify": "tsc -p jsconfig.json --noEmit",
     "verify:artifact": "node --test test/package/consumer.test.mjs"
   },

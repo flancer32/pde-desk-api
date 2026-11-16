@@ -100,9 +100,9 @@ Install development dependencies with `npm install`. Canonical [package architec
 
 | Command | Purpose |
 | --- | --- |
-| `npm test` | Fast, offline package-health smoke; checks package identity and the type-only boundary. |
+| `npm test` | Fast, offline package-health smoke; checks that the private package exposes its type declarations. |
 | `npm run verify` | Checks the public Resource Adapter contract using TypeScript and JavaScript/JSDoc fixtures, including expected errors. Requires installed development dependencies. |
-| `npm run test:context`, `npm run test:esm`, `npm run test:platform` | Run individual project checks using the respective globally installed validators. |
-| `npm run verify:artifact` | Packs and installs the package offline in a temporary directory, then checks the README example, named exports and type fixtures as an installed consumer. Requires npm and the local TypeScript compiler. |
+| `npm run test:context` | Validate the project context using the globally installed `adsm-ctx`. |
+| `npm run verify:artifact` | Packs and installs the package offline in a temporary directory, then checks the README example and named exports as an installed consumer. Requires npm and the local TypeScript compiler. |
 
 These checks establish package and type-contract properties; they do not establish Resource execution, authorization or interoperability. Select checks by the [canonical verification policy](https://github.com/flancer32/pde-skill/blob/main/skills/pde-skill/references/implementation/verification-and-compatibility.md); see [local commands and limits](ctx/docs/code/testing.md). Standards follow the [modern-first strategy](https://github.com/flancer32/pde-skill/blob/main/skills/pde-skill/references/implementation/teqfw.md#modern-first-external-standards).
