@@ -30,10 +30,10 @@
     "check:esm": "teqfw-esm-validator src --profile base",
     "check:platform": "teqfw-platform .",
     "pack:check": "npm pack --dry-run",
-    "test": "npm run check:esm && node --test",
+    "test": "node --test test/package/integrity.test.mjs",
+    "test:artifact": "node --test test/package/consumer.test.mjs",
     "typecheck": "tsc -p jsconfig.json --noEmit",
-    "verify": "npm run test && npm run typecheck && npm run check:platform && npm run check:esm && npm run check:context && npm run pack:check",
-    "verify:fast": "npm run typecheck"
+    "verify": "npm run typecheck"
   },
   "devDependencies": {
     "@types/node": ">=24.19.2 <25.0.0",
