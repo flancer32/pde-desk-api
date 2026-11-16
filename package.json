@@ -1,27 +1,24 @@
 {
   "name": "@flancer32/pde-desk-api",
   "version": "0.1.0",
-  "private": true,
   "description": "Type-only public contracts for user-authored Resource adapters.",
-  "type": "module",
+  "homepage": "https://github.com/flancer32/pde-desk-api",
+  "bugs": {
+    "url": "https://github.com/flancer32/pde-desk-api/issues"
+  },
   "license": "Apache-2.0",
   "repository": {
     "type": "git",
     "url": "git+https://github.com/flancer32/pde-desk-api.git"
   },
-  "homepage": "https://github.com/flancer32/pde-desk-api",
-  "bugs": {
-    "url": "https://github.com/flancer32/pde-desk-api/issues"
-  },
-  "engines": {
-    "node": ">=24.0.0"
-  },
-  "types": "types.d.ts",
+  "private": true,
+  "type": "module",
   "exports": {
     ".": {
       "types": "./types.d.ts"
     }
   },
+  "types": "types.d.ts",
   "files": [
     "CHANGELOG.md",
     "LICENSE",
@@ -29,18 +26,21 @@
     "types.d.ts"
   ],
   "scripts": {
+    "check:context": "adsm-ctx validate",
+    "check:esm": "teqfw-esm-validator src --profile base",
+    "check:platform": "teqfw-platform .",
+    "pack:check": "npm pack --dry-run",
     "test": "npm run check:esm && node --test",
     "typecheck": "tsc -p jsconfig.json --noEmit",
-    "check:context": "adsm-ctx validate",
-    "check:platform": "teqfw-platform .",
-    "check:esm": "teqfw-esm-validator src --profile base",
-    "pack:check": "npm pack --dry-run",
     "verify": "npm run test && npm run typecheck && npm run check:platform && npm run check:esm && npm run check:context && npm run pack:check",
     "verify:fast": "npm run typecheck"
   },
   "devDependencies": {
+    "@flancer32/skill-teqfw-esm-validator": "^0.15.2",
     "@types/node": ">=24.19.2 <25.0.0",
-    "typescript": ">=5.9.3 <6.0.0",
-    "@flancer32/skill-teqfw-esm-validator": "^0.15.2"
+    "typescript": ">=5.9.3 <6.0.0"
+  },
+  "engines": {
+    "node": ">=24.0.0"
   }
 }
