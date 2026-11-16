@@ -1,9 +1,18 @@
 /** Public structural contracts. No TeqFW runtime namespace is registered. */
 declare global {
-    /** Correlation only; contains no credentials, authority or transport capabilities. */
+    /** Authenticated invocation context; descriptive authority context, not an independent grant. */
     type Pde_Desk_Api_ExecutionContext = {
         /** Gate-assigned Invocation UUID; neither authorization nor an idempotency key. */
-        invocationId: string;
+        readonly invocationId: string;
+        /** Verified Consumer Access identity from the authenticated Wire request. */
+        readonly consumer: {
+            /** Authenticated Wire context.gate. */
+            readonly gateId: string;
+            /** Authenticated Wire context.account. */
+            readonly accountId: string;
+            /** Authenticated Wire context.consumerAccess. */
+            readonly consumerAccessId: string;
+        };
     };
 
     /** One explicit final outcome using existing Wire origin/reason/effects fields.

@@ -43,6 +43,15 @@ const contradictoryNonexecution = {outcome: 'not-executed', evidence: {origin: '
 /** @type {Pde_Desk_Api_ExecutionResult} */
 // @ts-expect-error Uncertainty cannot assert absence of effects.
 const contradictoryUnknown = {outcome: 'unknown-outcome', evidence: {origin: 'desk', effects: 'none', reason: 'No response.'}};
+/** @type {Pde_Desk_Api_ExecutionContext} */
+// @ts-expect-error Execution context requires verified Consumer Access identity.
+const missingConsumerIdentity = {invocationId: '00000000-0000-4000-8000-000000000000'};
+/** @type {Pde_Desk_Api_ExecutionContext} */
+const validExecutionContext = {invocationId: '00000000-0000-4000-8000-000000000000', consumer: {
+    gateId: 'gate-1', accountId: 'account-1', consumerAccessId: 'access-1'
+}};
+// @ts-expect-error Consumer identity fields are read-only.
+validExecutionContext.consumer.consumerAccessId = 'spoofed';
 
 /** @type {Pde_Desk_Api_ResourceAdapter} */
 export const stringInput = {

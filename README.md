@@ -30,7 +30,10 @@ export const echo = {
                     evidence: {origin: 'desk', effects: 'none', reason: 'Expected only a text string.'}
                 };
             }
-            // context.invocationId is available for Resource-local correlation.
+            // The verified identity is separate from arguments, so argument fields cannot replace it.
+            // Resource policy can restrict this Consumer Access to particular targets, including reads.
+            const {gateId, accountId, consumerAccessId} = context.consumer;
+            // invocationId remains available for Resource-local correlation.
             return {
                 outcome: 'execution-success',
                 data: args.text,
@@ -41,7 +44,7 @@ export const echo = {
 };
 ```
 
-The example illustrates the Resource Adapter contract. Current Wire Invocation arguments are JSON objects; the generic API `JsonValue` type also serves Resource results and directly composed adapter helpers. The adapter validates its input before Resource interaction. TypeScript declarations do not perform runtime JSON Schema validation. Desk Core performs current local authorization and preserves the supplied argument object.
+The example illustrates the Resource Adapter contract. Current Wire Invocation arguments are JSON objects; the generic API `JsonValue` type also serves Resource results and directly composed adapter helpers. The adapter validates its input before Resource interaction. TypeScript declarations do not perform runtime JSON Schema validation. Desk Core performs current local authorization and preserves the supplied argument object. The separate, read-only `consumer` identity is populated from the verified Wire context; it is descriptive authority context rather than an independent grant or credential. Resource policy may restrict arguments, targets, returned results and effects according to this identity, for reads as well as writes. A refusal before effects uses `not-executed` with `effects: 'none'` and a sanitized reason.
 
 For JSDoc aliases, include this package's declarations in the consumer program. For example, after installation:
 
@@ -67,7 +70,7 @@ The five concepts are also named type exports at the package root (`ResourceAdap
 | ResourceAdapter | An `operations` collection, with no adapter Code, lifecycle or independent authorization identity. |
 | ResourceOperation | Stable `code`, required `definition` and `execute`. Executor accepts `JsonValue` arguments and context, returning `ExecutionResult \| Promise<ExecutionResult>`. |
 | OperationDefinition | Complete current `{format, document}` export. `document` is an I-JSON object. |
-| ExecutionContext | Only `invocationId`, the Gate-assigned UUID for correlation. It provides neither authority nor idempotency. |
+| ExecutionContext | Gate-assigned `invocationId` plus read-only `consumer` identity (`gateId`, `accountId`, `consumerAccessId`) from authenticated Wire context. The identity is descriptive authority context, not credentials or an independent authorization grant. |
 | ExecutionResult | One explicit final outcome, Resource data where applicable, and adapter evidence fields `origin`, `reason`, `effects`. |
 
 Operation Codes match `^[a-z][a-z0-9_]*$`, at most 32 characters. Codes are unique across **all Operations in all adapters of a Desk**, and must not be reused for unrelated semantics. Add more entries to `operations` for multiple Operations. The application Composition Root selects/configures adapters and supplies a `ResourceAdapter[]` to Desk Core. Static composition is sufficient; no registration call is defined here. Runtime Code/duplicate validation belongs to Desk Core; declarations cannot enforce it.
@@ -89,7 +92,7 @@ Adapters own argument validation, Resource interaction, credentials/configuratio
 
 Sync and Promise return types do not independently guarantee current authorization before delayed effects. Desk Core and Resource integration must preserve the current local Policy check before Resource initiation; a Person confirmation does not replace that decision. No automatic retry, cancellation protocol, exactly-once execution or late-result retrieval is promised. Timeout or lost connectivity is not positive evidence of nonexecution. Consumer decides whether another Invocation is appropriate.
 
-There is no plugin manager, loading framework, dynamic registration, conversion framework, sandbox, recovery machinery or diagnostic event hierarchy. ExecutionContext contains no keys, Policies, authority methods, Gate Credentials, OAuth2 tokens, signing capabilities or raw transport. The API is independent of browser, HTTP and mobile environments.
+There is no plugin manager, loading framework, dynamic registration, conversion framework, sandbox, recovery machinery or diagnostic event hierarchy. ExecutionContext contains no keys, Policies, authority methods, Gate Credentials, OAuth2 tokens, signing capabilities or raw transport. Its `readonly` declarations are compile-time constraints; the declarations do not freeze runtime objects. The API is independent of browser, HTTP and mobile environments.
 
 Install development dependencies with `npm install`. For full L1, run `npm run verify` and `npm pack --dry-run`; checks include an offline installed-artifact JavaScript/JSDoc consumer with positive and negative type cases. Canonical [package architecture](https://github.com/flancer32/pde-skill/blob/main/skills/pde-skill/references/implementation/package-architecture.md#resource-adapter-boundary), [outcome contract](https://github.com/flancer32/pde-skill/blob/main/skills/pde-skill/references/contracts/invocation-execution.md#outcomes-and-failure-evidence) and [verification strategy](https://github.com/flancer32/pde-skill/blob/main/skills/pde-skill/references/implementation/verification-and-compatibility.md) retain their authority. Private maintenance [context](ctx/docs/ai-intro.md) is excluded from the artifact.
 
