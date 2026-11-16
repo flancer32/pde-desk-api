@@ -36,7 +36,6 @@
     "verify:fast": "npm run typecheck"
   },
   "devDependencies": {
-    "@flancer32/skill-teqfw-esm-validator": "^0.15.2",
     "@types/node": ">=24.19.2 <25.0.0",
     "typescript": ">=5.9.3 <6.0.0"
   },
