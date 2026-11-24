@@ -13,14 +13,14 @@ export const adapter = {
 };
 
 /** @type {Pde_Desk_Api_ExecutionContext} */
-// @ts-expect-error Execution requires authenticated Consumer Access identity.
+// @ts-expect-error Execution requires authenticated Consumer identity.
 const missingConsumerIdentity = {invocationId: 'invocation-1'};
 /** @type {Pde_Desk_Api_ExecutionContext} */
 const context = {invocationId: 'invocation-1', consumer: {
-    gateId: 'gate-1', accountId: 'account-1', consumerAccessId: 'access-1'
+    gateId: 'gate-1', accountId: 'account-1', consumerId: '00000000-0000-4000-8000-000000000001'
 }};
 // @ts-expect-error Consumer identity is read-only.
-context.consumer.consumerAccessId = 'spoofed';
+context.consumer.consumerId = 'spoofed';
 
 /** @type {Pde_Desk_Api_ExecutionResult} */
 // @ts-expect-error Nonexecution cannot assert possible effects.

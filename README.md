@@ -31,8 +31,8 @@ export const echo = {
                 };
             }
             // The verified identity is separate from arguments, so argument fields cannot replace it.
-            // Resource policy can restrict this Consumer Access to particular targets, including reads.
-            const {gateId, accountId, consumerAccessId} = context.consumer;
+            // Resource policy can restrict this Consumer to particular targets, including reads.
+            const {gateId, accountId, consumerId} = context.consumer;
             // invocationId remains available for Resource-local correlation.
             return {
                 outcome: 'execution-success',
@@ -70,7 +70,7 @@ The five concepts are also named type exports at the package root (`ResourceAdap
 | ResourceAdapter | An `operations` collection, with no adapter Code, lifecycle or independent authorization identity. |
 | ResourceOperation | Stable `code`, required `definition` and `execute`. Executor accepts `JsonValue` arguments and context, returning `ExecutionResult \| Promise<ExecutionResult>`. |
 | OperationDefinition | Complete current `{format, document}` export. `document` is an I-JSON object. |
-| ExecutionContext | Gate-assigned `invocationId` plus read-only `consumer` identity (`gateId`, `accountId`, `consumerAccessId`) from authenticated Wire context. The identity is descriptive authority context, not credentials or an independent authorization grant. |
+| ExecutionContext | Gate-assigned `invocationId` plus read-only Consumer authority context (`gateId`, `accountId`, `consumerId`) from authenticated Wire context. `consumerId` is the stable Consumer UUID and does not identify an external individual. These values are descriptive authority context, not credentials or an independent authorization grant. |
 | ExecutionResult | One explicit final outcome, Resource data where applicable, and adapter evidence fields `origin`, `reason`, `effects`. |
 
 Operation Codes match `^[a-z][a-z0-9_]*$`, at most 32 characters. Codes are unique across **all Operations in all adapters of a Desk**, and must not be reused for unrelated semantics. Add more entries to `operations` for multiple Operations. The application Composition Root selects/configures adapters and supplies a `ResourceAdapter[]` to Desk Core. Static composition is sufficient; no registration call is defined here. Runtime Code/duplicate validation belongs to Desk Core; declarations cannot enforce it.

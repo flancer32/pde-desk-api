@@ -38,7 +38,7 @@ test('installed package supports the README adapter and named imports', async ()
         const operation: ResourceOperation | undefined = adapter.operations[0];
         const definition: OperationDefinition | undefined = operation?.definition;
         const context: ExecutionContext = {invocationId: '00000000-0000-4000-8000-000000000000', consumer: {
-            gateId: 'gate-1', accountId: 'account-1', consumerAccessId: 'access-1'
+            gateId: 'gate-1', accountId: 'account-1', consumerId: '00000000-0000-4000-8000-000000000001'
         }};
         function executeJson(args: JsonValue): ExecutionResult | Promise<ExecutionResult> | undefined {
             return operation?.execute(args, context);
@@ -50,7 +50,7 @@ test('installed package supports the README adapter and named imports', async ()
         const result = JSON.parse(run(process.execPath, ['--input-type=module', '-e', `
             import {echo} from './echo.js';
             const context = {invocationId: 'invocation-1', consumer: {
-                gateId: 'gate-1', accountId: 'account-1', consumerAccessId: 'access-1'
+                gateId: 'gate-1', accountId: 'account-1', consumerId: '00000000-0000-4000-8000-000000000001'
             }};
             console.log(JSON.stringify(await echo.operations[0].execute({text: 'Hello'}, context)));
         `]));

@@ -4,14 +4,14 @@ declare global {
     type Pde_Desk_Api_ExecutionContext = {
         /** Gate-assigned Invocation UUID; neither authorization nor an idempotency key. */
         readonly invocationId: string;
-        /** Verified Consumer Access identity from the authenticated Wire request. */
+        /** Verified Consumer authority context from the authenticated Wire request. */
         readonly consumer: {
             /** Authenticated Wire context.gate. */
             readonly gateId: string;
             /** Authenticated Wire context.account. */
             readonly accountId: string;
-            /** Authenticated Wire context.consumerAccess. */
-            readonly consumerAccessId: string;
+            /** Authenticated Wire context.consumer UUID; not an external-person identity. */
+            readonly consumerId: string;
         };
     };
 
