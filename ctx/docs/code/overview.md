@@ -2,7 +2,7 @@
 
 - Path: `ctx/docs/code/overview.md`
 - Template Version: `20260605`
-- Changed: `20261116`
+- Changed: `20261203`
 
 types.d.ts declares the five public concepts, supporting JsonValue and their Pde_Desk_Api_ aliases. Keep all contracts here; do not add runtime modules to host interfaces. This package has no runtime namespace mapping.
 
@@ -11,3 +11,9 @@ Executors receive general JsonValue arguments and ExecutionContext containing th
 Declarations express structure, not runtime truth. JSON/I-JSON constraints, Code validation/uniqueness, runtime JSON Schema validation and positive evidence for effects none still need runtime responsibility. timeoutMs denotes the existing Gate timeout policy, not cancellation.
 
 See [test layout](testing.md).
+
+## Diagnostic applicability
+
+This package is type-only and emits no runtime diagnostics or collection; Resource implementations follow the shared policy without adding logging to this API.
+
+Follow the [first-party diagnostic strategy](https://github.com/flancer32/pde-skill/blob/main/ctx/docs/code/teqfw.md#diagnostic-logging) and [diagnostic acceptance](https://github.com/flancer32/pde-skill/blob/main/ctx/docs/code/verification-and-compatibility.md#distributed-diagnostic-acceptance); these define accepted targets, not proof of implementation.
