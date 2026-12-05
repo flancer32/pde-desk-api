@@ -7,24 +7,22 @@
     "url": "https://github.com/flancer32/pde-desk-api/issues"
   },
   "license": "Apache-2.0",
-  "repository": {
-    "type": "git",
-    "url": "git+https://github.com/flancer32/pde-desk-api.git"
-  },
-  "private": true,
-  "type": "module",
-  "exports": {
-    ".": {
-      "types": "./types.d.ts"
-    }
-  },
-  "types": "types.d.ts",
   "files": [
     "CHANGELOG.md",
     "LICENSE",
     "README.md",
     "types.d.ts"
   ],
+  "exports": {
+    ".": {
+      "types": "./types.d.ts"
+    }
+  },
+  "types": "types.d.ts",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/flancer32/pde-desk-api.git"
+  },
   "scripts": {
     "test": "node --test test/package/integrity.test.mjs",
     "test:context": "adsm-ctx validate",
@@ -36,6 +34,8 @@
     "typescript": ">=5.9.3 <6.0.0"
   },
   "engines": {
-    "node": ">=24.0.0"
-  }
+    "node": ">=24"
+  },
+  "private": true,
+  "type": "module"
 }
